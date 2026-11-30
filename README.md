@@ -11,10 +11,6 @@ A CLI-based AI assistant with tool-use capabilities. This project allows you to 
     - `run_command`: Execute shell commands and retrieve their output.
 - **Rich UI**: Uses the `rich` library for formatted and colorful terminal output.
 
-## agent_example
-
-The `agent_example` directory contains a project created by the agent produced by this assistant. It is a command-line task management system that allows users to create, list, update, and delete tasks, with task data being persisted in a `tasks.json` file.
-
 ## Prerequisites
 
 - Python 3.13 or higher.
@@ -56,7 +52,6 @@ If you want to use a different endpoint, you will need to modify the `CLIENT` in
 - `tools/*.json`: JSON definitions for the tools used by the LLM.
 - `src/`: Contains the core package logic.
 - `SYSTEM.txt`: The system prompt that defines the assistant's persona and rules.
-- `agent_example/`: A task management application created by the assistant.
 
 ## Dependencies
 

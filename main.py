@@ -1,8 +1,33 @@
-import json
+import json, os
 import tools as ts
 
 from rich import print
+from rich.prompt import Prompt
 from openai import OpenAI
+
+def parse_tool_schemas(path: str):
+    for e in os.scandir(path):
+        if e.is_file():
+            with open(e.path, "r") as f:
+                tools.append(json.loads(f.read()))
+
+                print(f"[bold yellow]NOTIFIER: [/bold yellow]loading tool {e.name}")
+
+def run_tool(tool_call):
+    name = tool_call.function.name
+    args = json.loads(tool_call.function.arguments)
+
+    if name == "run_command":
+        print(f"[bold yellow]NOTIFIER: [/bold yellow]running tool {name} | [grey]{args}")
+    else:
+          print(f"[bold yellow]NOTIFIER: [/bold yellow]running tool {name}")
+
+
+    try:
+        return str(ts.tool_list[name](**args))
+    except Exception as e:
+        return f"Error: {e}"
+
 
 CLIENT = OpenAI(base_url="http://100.102.246.99:9931/v1", api_key="not-needed")
 SYS_PROMPT = open("SYSTEM.txt", "r").read()
@@ -12,21 +37,12 @@ WRITE_FILE = open("tools/write_file.json", "r").read()
 RUN_COMMAND= open("tools/run_command.json", "r").read()
 
 messages = [ {"role": "system", "content": SYS_PROMPT} ]
-tools = [json.loads(READ_FILE), json.loads(WRITE_FILE), json.loads(RUN_COMMAND)]
+tools = []
 
-def run_tool(tool_call):
-    name = tool_call.function.name
-    args = json.loads(tool_call.function.arguments)
-
-    print(f"[bold yellow]NOTIFIER: [/bold yellow]running tool {name}")
-
-    try:
-        return str(ts.tool_list[name](**args))
-    except Exception as e:
-        return f"Error: {e}"
+parse_tool_schemas("tools")
 
 while True:
-    user = input("user: ")
+    user = Prompt.ask("[bold blue]user[/bold blue]")
     
     if user == "exit":
         break
