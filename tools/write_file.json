@@ -1,0 +1,25 @@
+{
+  "type": "function",
+  "function": {
+    "name": "write_file",
+    "description": "Writes the specified string content to a file at the given path. If the file already exists, it will be overwritten.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "The file system path where the file should be created or overwritten."
+        },
+        "contents": {
+          "type": "string",
+          "description": "The text content to be written into the file."
+        }
+      },
+      "required": [
+        "path",
+        "contents"
+      ]
+    }
+  }
+}
+
