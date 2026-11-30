@@ -1,0 +1,19 @@
+{
+  "type": "function",
+  "function": {
+    "name": "web_search",
+    "description": "Performs a web search for the given query and returns a list of results, each with a title, URL, and snippet.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "The search query string."
+        }
+      },
+      "required": [
+        "query"
+      ]
+    }
+  }
+}

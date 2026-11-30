@@ -9,6 +9,7 @@ A CLI-based AI assistant with tool-use capabilities. This project allows you to 
     - `read_file`: Read the contents of a file.
     - `write_file`: Write or overwrite a file.
     - `run_command`: Execute shell commands and retrieve their output.
+    - `web_search`: Search the web via DuckDuckGo.
 - **Rich UI**: Uses the `rich` library for formatted and colorful terminal output.
 
 ## Prerequisites
@@ -25,6 +26,10 @@ This project uses `uv` for dependency management.
    ```bash
    uv sync
    ```
+3. Install the package in editable mode:
+   ```bash
+   uv pip install -e .
+   ```
 
 ## Usage
 
@@ -33,7 +38,7 @@ This project uses `uv` for dependency management.
 To start the interactive chat session, run:
 
 ```bash
-python main.py
+assistant
 ```
 
 Once started, you can type your messages. Type `exit` to quit the session.
@@ -43,18 +48,20 @@ Once started, you can type your messages. Type `exit` to quit the session.
 The assistant is currently configured to connect to:
 `http://100.102.246.99:9931/v1`
 
-If you want to use a different endpoint, you will need to modify the `CLIENT` initialization in `main.py`.
+If you want to use a different endpoint, you will need to modify the `client` initialization in `src/assistant/main.py`.
 
 ## Project Structure
 
-- `main.py`: The main entry point for the CLI application.
-- `tools.py`: Contains the implementations of the tools available to the assistant.
-- `tools/*.json`: JSON definitions for the tools used by the LLM.
-- `src/`: Contains the core package logic.
-- `SYSTEM.txt`: The system prompt that defines the assistant's persona and rules.
+- `src/assistant/`: Contains the core package logic.
+    - `main.py`: The main entry point for the CLI application.
+    - `tools.py`: Contains the implementations of the tools available to the assistant.
+    - `system_prompt.txt`: The system prompt that defines the assistant's persona and rules.
+    - `tool_schemas/`: JSON definitions for the tools used by the LLM.
+- `pyproject.toml`: Project metadata and dependencies.
 
 ## Dependencies
 
+- `ddgs`: For DuckDuckGo web searches.
 - `openai`: For interacting with the LLM API.
 - `rich`: For enhanced terminal output.
 
