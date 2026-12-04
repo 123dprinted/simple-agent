@@ -1,7 +1,7 @@
 import json, os
 
 from pathlib import Path
-from assistant import tools as ts
+from thunderhead import tools as ts
 from rich import print
 from rich.prompt import Prompt
 from openai import OpenAI

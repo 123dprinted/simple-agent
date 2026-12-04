@@ -1,4 +1,4 @@
-# Thunderhead (th)
+# thunderhead (th)
 
 A TUI-based AI assistant with tool-use capabilities. This project allows you to interact with a Large Language Model (LLM) via an OpenAI-compatible API, granting it the ability to perform tasks like reading and writing files or executing system commands through a terminal user interface.
 

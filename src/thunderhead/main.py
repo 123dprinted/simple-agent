@@ -1,7 +1,7 @@
 import curses
 import textwrap
 
-from assistant import agent
+from thunderhead import agent
 
 EXIT = "exit"
 

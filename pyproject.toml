@@ -1,5 +1,5 @@
 [project]
-name = "assistant"
+name = "thunderhead"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-assistant = "assistant:run"
+thunderhead = "thunderhead:run"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
