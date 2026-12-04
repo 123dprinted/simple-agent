@@ -37,13 +37,23 @@ def web_search(query: str, max_results: int = 5) -> list[dict] | str:
 
 def run_command(command: str, args: list[str]) -> str:
     try:
-        temp = subprocess.Popen([command] + args, stdout = subprocess.PIPE)
+        # Capture stdout AND stderr, and give the child no stdin / no
+        # controlling terminal, so nothing it does can write into (or read
+        # from) the curses TUI.
+        result = subprocess.run(
+            [command] + args,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,  # merge stderr into the captured output
+            start_new_session=True,    # detach from the terminal (blocks /dev/tty prompts)
+            timeout=120,
+            text=True,
+            errors="replace",
+        )
 
-        # we use the communicate function
-        # to fetch the output
-        output = str(temp.communicate()[0].decode())
-
-        return output
+        return result.stdout
+    except subprocess.TimeoutExpired:
+        return "Command timed out after 120 seconds."
     except Exception as e:
         return f"An exception occured: {e}"
 
